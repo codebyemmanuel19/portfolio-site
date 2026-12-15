@@ -54,22 +54,6 @@ export default function App() {
           </div>
         </div>
       </div>
-      <section className="intro" id="intro">
-        <div className="wrap introin reveal">
-          
-          <div>
-            <span className="eyebrow">Meet the developer</span>
-            <h2>Hi, I am Emmanuel.</h2>
-            <p className="lead">I am a web and app developer in Port Harcourt. I build websites for businesses, and apps that make daily work easier. Watch the video to know who you will be working with.</p>
-            <div className="facts">
-              <span>CBE QuickSite</span>
-              <span>CleanDesk app</span>
-              <span>Client websites</span>
-            </div>
-            <a className="btn b" href={WA} target="_blank" rel="noreferrer" style={{marginTop:'28px'}}>Let's talk</a>
-          </div>
-        </div>
-      </section>
       <section className="services" id="services">
         <div className="wrap">
           <span className="eyebrow">What I do</span>
