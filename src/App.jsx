@@ -7,6 +7,59 @@ const TIKTOK = '';
 const INSTAGRAM = '';
 const FACEBOOK = '';
 
+const PROJECTS = [
+  {
+    name: 'CleanDesk',
+    tag: 'Web app',
+    desc: 'An app that helps dry cleaners record orders, track payments and share receipts with customers.',
+    tech: ['React', 'Node', 'PostgreSQL'],
+    url: 'https://laundry-blond-two.vercel.app',
+    pc: '/cleandesk-pc.png',
+    phone: '/cleandesk-phone.png',
+    color: 'c2',
+  },
+  {
+    name: 'CBE QuickSite',
+    tag: 'Website product',
+    desc: 'Ready-made websites for small businesses. The owner edits text and photos from a simple dashboard.',
+    tech: ['React', 'Dashboard', 'Vercel'],
+    url: '',
+    pc: '/quicksite-pc.png',
+    phone: '/quicksite-phone.png',
+    color: 'c1',
+  },
+];
+
+function Project({ p, i }) {
+  const hide = (e) => { e.currentTarget.style.display = 'none'; };
+  return (
+    <div className={'feat reveal' + (i % 2 ? ' rev' : '')}>
+      <div className="ftext">
+        <div className="num">{'0' + (i + 1)}</div>
+        <span className="tag">{p.tag}</span>
+        <h3>{p.name}</h3>
+        <p>{p.desc}</p>
+        <div className="chips">{p.tech.map((x) => <span key={x}>{x}</span>)}</div>
+        {p.url && <a className="btn b" href={p.url} target="_blank" rel="noreferrer">Visit project</a>}
+      </div>
+      <div className="stage">
+        <div className="laptop">
+          <div className="lbar"><i></i><i></i><i></i><b>{p.url ? p.url.replace('https://', '') : p.name}</b></div>
+          <div className={'fshot ' + p.color}>
+            <img src={p.pc} alt={p.name + ' on desktop'} loading="lazy" onError={hide} />
+          </div>
+        </div>
+        <div className="base"></div>
+        <div className="phone">
+          <div className={'fshot ' + p.color}>
+            <img src={p.phone} alt={p.name + ' on phone'} loading="lazy" onError={hide} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -101,6 +154,14 @@ export default function App() {
           </div>
         </div>
       </section>
+            <section className="work" id="work">
+        <div className="wrap">
+          <span className="eyebrow">My work</span>
+          <h2>What I have built</h2>
+          {PROJECTS.map((p, i) => <Project key={p.name} p={p} i={i} />)}
+        </div>
+      </section>
+
       <section className="contact" id="contact">
         <div className="wrap reveal">
           <h2>Need a website or app for your business?<br />Stay in touch</h2>
