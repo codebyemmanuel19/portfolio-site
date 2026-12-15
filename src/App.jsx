@@ -75,12 +75,12 @@ export default function App() {
               <div><h3>Custom Business Apps</h3><p>Apps built for how your business works, like order and payment tracking.</p></div>
             </div>
             <div className="svc reveal">
-              <div className="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></div>
-              <div><h3>Ads Setup</h3><p>I set up and run your Facebook, TikTok and Snapchat ads so people can find you.</p></div>
+              <div className="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <div><h3>Chatbots</h3><p>Telegram and WhatsApp bots that answer your customers' questions for you.</p></div>
             </div>
             <div className="svc reveal">
-              <div className="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-              <div><h3>Google Business Profile</h3><p>I set up your profile so people nearby can find, see and call your business.</p></div>
+              <div className="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+              <div><h3>Payment Integration</h3><p>Let your customers pay online on your website or app.</p></div>
             </div>
           </div>
         </div>
