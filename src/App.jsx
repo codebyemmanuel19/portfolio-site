@@ -35,22 +35,13 @@ export default function App() {
           </div>
 
           <div className="teaser">
-            <a href="#intro" className="playbtn" aria-label="Go to intro video"></a>
+            {VIDEO ? <video className="herovid" src={VIDEO} controls playsInline /> : <div className="playbtn" aria-label="Intro video coming soon"></div>}
           </div>
         </div>
       </div>
       <section className="intro" id="intro">
         <div className="wrap introin">
-          <div className="video">
-            {VIDEO ? (
-              <video src={VIDEO} controls playsInline />
-            ) : (
-              <div className="vph">
-                <div className="play"></div>
-                <span>Intro video coming soon</span>
-              </div>
-            )}
-          </div>
+          
           <div>
             <span className="eyebrow">Meet the developer</span>
             <h2>Hi, I am Emmanuel.</h2>
