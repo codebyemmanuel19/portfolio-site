@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 
 const WA = 'https://wa.me/2349042727249?text=' + encodeURIComponent('Hello Emmanuel, I saw your portfolio and I need help with a website.');
 
-const VIDEO = '';
+const VIDEO = '/intro.mp4';
 
 export default function App() {
   const [open, setOpen] = useState(false);
@@ -50,7 +50,7 @@ export default function App() {
           </div>
 
           <div className="teaser reveal d2">
-            {VIDEO ? <video className="herovid" src={VIDEO} controls playsInline /> : <div className="playbtn" aria-label="Intro video coming soon"></div>}
+            {VIDEO ? <video className="herovid" src={VIDEO} controls playsInline muted loop autoPlay /> : <div className="playbtn" aria-label="Intro video coming soon"></div>}
           </div>
         </div>
       </div>
