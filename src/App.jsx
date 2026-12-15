@@ -3,6 +3,9 @@ import { useState, useEffect } from 'react';
 const WA = 'https://wa.me/2349042727249?text=' + encodeURIComponent('Hello Emmanuel, I saw your portfolio and I need help with a website.');
 
 const VIDEO = '/intro.mp4';
+const TIKTOK = '';
+const INSTAGRAM = '';
+const FACEBOOK = '';
 
 export default function App() {
   const [open, setOpen] = useState(false);
@@ -98,6 +101,34 @@ export default function App() {
           </div>
         </div>
       </section>
+      <section className="contact" id="contact">
+        <div className="wrap reveal">
+          <h2>Need a website or app for your business?<br />Stay in touch</h2>
+          <p>Have a project in mind? Message me on WhatsApp and tell me what you need. I will reply and we can start the conversation.</p>
+          <a className="btn b" href={WA} target="_blank" rel="noreferrer">Contact me</a>
+        </div>
+      </section>
+
+      <footer className="foot">
+        <div className="social">
+          {TIKTOK && (
+            <a href={TIKTOK} target="_blank" rel="noreferrer" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V9.2a6.3 6.3 0 1 0 5.4 6.2V8.9a8.2 8.2 0 0 0 4.8 1.5V7a4.8 4.8 0 0 1-1-.3z"/></svg>
+            </a>
+          )}
+          {INSTAGRAM && (
+            <a href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+            </a>
+          )}
+          {FACEBOOK && (
+            <a href={FACEBOOK} target="_blank" rel="noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+            </a>
+          )}
+        </div>
+        <div className="copy">Copyright &copy; 2026 CodeByEmmanuel</div>
+      </footer>
     </>
   );
 }
