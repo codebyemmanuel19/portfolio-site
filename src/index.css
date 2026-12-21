@@ -208,3 +208,16 @@ nav.scrolled{background:rgba(5,11,31,.75);-webkit-backdrop-filter:blur(14px);bac
   .stage{padding:18px 18px 24px}
   .phone{width:84px;right:-4px;bottom:-20px}
 }
+
+/* landscape intro video */
+.herovid{
+  width:100%;
+  max-width:640px;
+  aspect-ratio:16/9;
+  height:auto;
+  object-fit:cover;
+  border-radius:16px;
+}
+@media (max-width:900px){
+  .herovid{ max-width:100%; }
+}
