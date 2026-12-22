@@ -221,3 +221,5 @@ nav.scrolled{background:rgba(5,11,31,.75);-webkit-backdrop-filter:blur(14px);bac
 @media (max-width:900px){
   .herovid{ max-width:100%; }
 }
+
+.phone{display:none !important}
