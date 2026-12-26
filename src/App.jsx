@@ -1,59 +1,89 @@
 import { useState, useEffect } from 'react';
 
-const WA = 'https://wa.me/2349042727249?text=' + encodeURIComponent('Hello Emmanuel, I saw your portfolio and I need help with a website.');
+const NUM = '2349042727249';
+const wa = (t) => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
+const WA = wa('Hello Emmanuel, I saw your portfolio and I need help with a website.');
 
 const VIDEO = '/intro.mp4';
 const TIKTOK = '';
 const INSTAGRAM = '';
 const FACEBOOK = '';
 
-const PROJECTS = [
-  {
-    name: 'CleanDesk',
-    tag: 'Web app',
-    desc: 'An app that helps dry cleaners record orders, track payments and share receipts with customers.',
-    tech: ['React', 'Node', 'PostgreSQL'],
-    url: 'https://laundry-blond-two.vercel.app',
-    pc: '/cleandesk-pc.png',
-    phone: '/cleandesk-phone.png',
-    color: 'c2',
-  },
-  {
-    name: 'CBE QuickSite',
-    tag: 'Website product',
-    desc: 'Ready-made websites for small businesses. The owner edits text and photos from a simple dashboard.',
-    tech: ['React', 'Dashboard', 'Vercel'],
-    url: '',
-    pc: '/quicksite-pc.png',
-    phone: '/quicksite-phone.png',
-    color: 'c1',
-  },
+const SVCS = [
+  { slug: 'websites', title: 'Websites', text: 'Fast, clean websites that work on your customers\' phones.',
+    icon: <><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></> },
+  { slug: 'whatsapp', title: 'WhatsApp Bots', text: 'Bots that take orders, answer questions and follow up for you.',
+    icon: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/> },
+  { slug: 'telegram', title: 'Telegram Bots', text: 'Bots for your shop, group or channel on Telegram.',
+    icon: <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/> },
+  { slug: 'chat', title: 'Website Support Chat', text: 'A chat on your website that answers customers day and night.',
+    icon: <><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></> },
+  { slug: 'google', title: 'Put Your Business on Google', text: 'Get found on Google Maps by people near you.',
+    icon: <><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></> },
 ];
 
-function Project({ p, i }) {
-  const hide = (e) => { e.currentTarget.style.display = 'none'; };
+const WORK = {
+  websites: { title: 'Websites', intro: 'Websites I built. Open them live and see how they work.', items: [
+    { name: 'Amara Atelier fashion store', desc: 'An online fashion store with photo galleries, cart and orders sent to WhatsApp. My own project.', video: '/work/amara-store.mp4', url: 'https://amara-atelier-fashion-store.vercel.app' },
+    { name: 'CBE QuickSite', desc: 'Ready-made websites for small businesses. The owner edits text and photos from a simple dashboard.', img: '/quicksite-pc.png' },
+  ] },
+  whatsapp: { title: 'WhatsApp Bots', intro: 'Bots that sell and reply for your business on WhatsApp.', items: [
+    { name: 'Perfume shop bot', desc: 'Customers browse perfumes and order inside WhatsApp.', video: '/work/perfume-bot.mp4' },
+  ] },
+  telegram: { title: 'Telegram Bots', intro: 'Bots that work for your business on Telegram.', items: [] },
+  chat: { title: 'Website Support Chat', intro: 'A chat on your website that answers your customers.', items: [] },
+  google: { title: 'Put Your Business on Google', intro: 'How I help businesses show up on Google Maps.', items: [
+    { name: 'Google Maps for your business', desc: 'See how customers near you can find your business on Google.', video: '/work/google.mp4' },
+  ] },
+};
+
+const getRoute = () => {
+  const m = window.location.hash.match(/^#\/work\/(\w+)/);
+  return m && WORK[m[1]] ? m[1] : null;
+};
+
+function Media({ item }) {
+  const [bad, setBad] = useState(false);
+  if (item.video && !bad) {
+    return <video className="wvid" src={item.video} controls playsInline preload="metadata" onError={() => setBad(true)} />;
+  }
+  if (item.img && !bad) {
+    return <img className="wimg" src={item.img} alt={item.name} loading="lazy" onError={() => setBad(true)} />;
+  }
+  return <div className="wsoon">Video coming soon</div>;
+}
+
+function WorkPage({ slug }) {
+  const w = WORK[slug];
+  const ask = wa('Hello Emmanuel, I saw your ' + w.title + ' work and I want one for my business.');
   return (
-    <div className={'feat reveal' + (i % 2 ? ' rev' : '')}>
-      <div className="ftext">
-        <div className="num">{'0' + (i + 1)}</div>
-        <span className="tag">{p.tag}</span>
-        <h3>{p.name}</h3>
-        <p>{p.desc}</p>
-        <div className="chips">{p.tech.map((x) => <span key={x}>{x}</span>)}</div>
-        {p.url && <a className="btn b" href={p.url} target="_blank" rel="noreferrer">Visit project</a>}
-      </div>
-      <div className="stage">
-        <div className="laptop">
-          <div className="lbar"><i></i><i></i><i></i><b>{p.url ? p.url.replace('https://', '') : p.name}</b></div>
-          <div className={'fshot ' + p.color}>
-            <img src={p.pc} alt={p.name + ' on desktop'} loading="lazy" onError={hide} />
-          </div>
+    <div className="wpage">
+      <div className="wrap">
+        <div className="wtop">
+          <a className="back" href="#services">&larr; Back</a>
+          <div className="logo">CodeBy<b>Emmanuel</b></div>
         </div>
-        <div className="base"></div>
-        <div className="phone">
-          <div className={'fshot ' + p.color}>
-            <img src={p.phone} alt={p.name + ' on phone'} loading="lazy" onError={hide} />
+        <span className="eyebrow">My work</span>
+        <h1 className="wtitle">{w.title}</h1>
+        <p className="wintro">{w.intro}</p>
+        {w.items.length === 0 ? (
+          <div className="wcard"><div className="wsoon big">Demo coming soon</div></div>
+        ) : (
+          <div className="wgrid">
+            {w.items.map((it) => (
+              <div className="wcard" key={it.name}>
+                <div className="wmedia"><Media item={it} /></div>
+                <div className="wbody">
+                  <h3>{it.name}</h3>
+                  <p>{it.desc}</p>
+                  {it.url && <a className="btn b sm" href={it.url} target="_blank" rel="noreferrer">Visit live site</a>}
+                </div>
+              </div>
+            ))}
           </div>
+        )}
+        <div className="wcta">
+          <a className="btn b" href={ask} target="_blank" rel="noreferrer">DM me for yours</a>
         </div>
       </div>
     </div>
@@ -63,8 +93,20 @@ function Project({ p, i }) {
 export default function App() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [route, setRoute] = useState(getRoute);
 
   useEffect(() => {
+    const onHash = () => setRoute(getRoute());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    if (route) { window.scrollTo(0, 0); return; }
+    const id = window.location.hash.replace('#', '');
+    if (id && !id.startsWith('/')) {
+      setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView(); }, 30);
+    }
     const els = document.querySelectorAll('.reveal');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
@@ -76,7 +118,10 @@ export default function App() {
     window.addEventListener('scroll', onScroll);
     onScroll();
     return () => { io.disconnect(); window.removeEventListener('scroll', onScroll); };
-  }, []);
+  }, [route]);
+
+  if (route) return <WorkPage slug={route} />;
+
   return (
     <>
       <div className="hero" id="home">
@@ -84,7 +129,7 @@ export default function App() {
           <nav className={scrolled ? 'scrolled' : ''}>
             <div className="logo">CodeBy<b>Emmanuel</b></div>
             <div className={'links' + (open ? ' open' : '')} onClick={() => setOpen(false)}>
-              <a href="#work">Work</a>
+              <a href="#services">Work</a>
               <a href="#services">Services</a>
               <a href="#about">About</a>
               <a href="#contact">Contact</a>
@@ -96,12 +141,12 @@ export default function App() {
           </nav>
 
           <div className="heroin reveal">
-            <h1>Websites and Apps That Help <span>Businesses Sell.</span></h1>
-            <p className="sub">I build fast, clean websites and custom business apps that work on your customers' phones.</p>
+            <h1>Websites and Bots That Help <span>Businesses Sell.</span></h1>
+            <p className="sub">I build fast, clean websites and WhatsApp and Telegram bots that work for your business.</p>
             <p className="sub">Tell me what you need. Let's build it.</p>
             <div className="cta">
               <a className="btn b" href={WA} target="_blank" rel="noreferrer">Message me on WhatsApp</a>
-              <a className="btn y" href="#work">See my work</a>
+              <a className="btn y" href="#services">See my work</a>
             </div>
           </div>
 
@@ -110,31 +155,22 @@ export default function App() {
           </div>
         </div>
       </div>
+
       <section className="services" id="services">
         <div className="wrap">
           <span className="eyebrow">What I do</span>
           <h2>Services</h2>
           <div className="svclist">
-            <div className="svc reveal">
-              <div className="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-              <div><h3>Website Development</h3><p>Fast, responsive websites built around your brand and business goals.</p></div>
-            </div>
-            <div className="svc reveal">
-              <div className="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div>
-              <div><h3>Ecommerce Web Design</h3><p>Online stores designed to make buying easy for your customers.</p></div>
-            </div>
-            <div className="svc reveal">
-              <div className="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
-              <div><h3>Custom Business Apps</h3><p>Apps built for how your business works, like order and payment tracking.</p></div>
-            </div>
-            <div className="svc reveal">
-              <div className="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-              <div><h3>Chatbots</h3><p>Telegram and WhatsApp bots that answer your customers' questions for you.</p></div>
-            </div>
-            <div className="svc reveal">
-              <div className="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-              <div><h3>Payment Integration</h3><p>Let your customers pay online on your website or app.</p></div>
-            </div>
+            {SVCS.map((s) => (
+              <div className="svc reveal" key={s.slug}>
+                <div className="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{s.icon}</svg></div>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <a className="svbtn" href={'#/work/' + s.slug}>View my work</a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -144,9 +180,9 @@ export default function App() {
           <div>
             <span className="eyebrow">About me</span>
             <h2>A developer you can talk to.</h2>
-            <p>I am Emmanuel, a self-taught developer from Port Harcourt. I build websites and apps with React, and I run CBE Agency.</p>
-            <p>I built CleanDesk, an app that helps dry cleaners manage orders and payments, and CBE QuickSite, a website product for small businesses.</p>
-            <p>If you need a website or an app for your business, message me and tell me what you need.</p>
+            <p>I am Emmanuel, a self-taught developer from Port Harcourt. I build websites and bots for businesses, and I run CodeByEmmanuel.</p>
+            <p>I built Amara Atelier, an online fashion store, and CBE QuickSite, a website product for small businesses.</p>
+            <p>If you need a website or a bot for your business, message me and tell me what you need.</p>
             <a className="btn b" href={WA} target="_blank" rel="noreferrer" style={{marginTop:'14px'}}>Message me on WhatsApp</a>
           </div>
           <div className="photo">
@@ -154,17 +190,10 @@ export default function App() {
           </div>
         </div>
       </section>
-            <section className="work" id="work">
-        <div className="wrap">
-          <span className="eyebrow">My work</span>
-          <h2>What I have built</h2>
-          {PROJECTS.map((p, i) => <Project key={p.name} p={p} i={i} />)}
-        </div>
-      </section>
 
       <section className="contact" id="contact">
         <div className="wrap reveal">
-          <h2>Need a website or app for your business?<br />Stay in touch</h2>
+          <h2>Need a website or bot for your business?<br />Stay in touch</h2>
           <p>Have a project in mind? Message me on WhatsApp and tell me what you need. I will reply and we can start the conversation.</p>
           <a className="btn b" href={WA} target="_blank" rel="noreferrer">Contact me</a>
         </div>

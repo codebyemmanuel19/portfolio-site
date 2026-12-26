@@ -223,3 +223,33 @@ nav.scrolled{background:rgba(5,11,31,.75);-webkit-backdrop-filter:blur(14px);bac
 }
 
 .phone{display:none !important}
+
+/* ---- work pages ---- */
+body{background:#030C3A}
+.hero{background:radial-gradient(800px 500px at 80% 0%,rgba(14,52,170,.6),transparent 60%),#030C3A}
+.services,.contact{background:#030C3A}
+.about{background:#020827}
+.svc{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+.svbtn{display:inline-block;margin-top:16px;padding:10px 20px;border-radius:10px;background:var(--sky);color:#fff;font-weight:700;font-size:14px;transition:transform .2s ease,filter .2s ease}
+.svbtn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.wpage{min-height:100vh;background:radial-gradient(900px 520px at 50% 0%,rgba(14,52,170,.6),transparent 65%),#030C3A;color:#fff;padding-bottom:90px}
+.wtop{display:flex;justify-content:space-between;align-items:center;padding:26px 0 10px}
+.back{font-weight:700;color:#fff;padding:10px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.25);transition:background .2s}
+.back:hover{background:rgba(255,255,255,.1)}
+.wtitle{font-size:54px;margin:34px 0 12px}
+.wintro{font-size:18px;color:rgba(255,255,255,.8);max-width:620px;line-height:1.7}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px}
+.wcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:22px;overflow:hidden;margin-top:0}
+.wmedia{background:#020827}
+.wvid{width:100%;max-height:560px;object-fit:contain;display:block;background:#020827}
+.wimg{width:100%;display:block}
+.wsoon{padding:60px 20px;text-align:center;color:rgba(255,255,255,.55);font-weight:600}
+.wsoon.big{padding:90px 20px;font-size:20px}
+.wbody{padding:22px 24px 26px}
+.wbody h3{font-size:22px;margin-bottom:8px}
+.wbody p{color:rgba(255,255,255,.7);line-height:1.7;font-size:15px;margin-bottom:16px}
+.wcta{margin-top:50px;text-align:center}
+@media(max-width:820px){
+  .wtitle{font-size:36px}
+  .wgrid{grid-template-columns:1fr}
+}
