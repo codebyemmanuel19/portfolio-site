@@ -24,7 +24,7 @@ const SVCS = [
 
 const WORK = {
   websites: { title: 'Websites', intro: 'Websites I built. Open them live and see how they work.', items: [
-    { name: 'Amara Atelier fashion store', desc: 'An online fashion store with photo galleries, cart and orders sent to WhatsApp. My own project.', video: '/work/amara-store.mp4', url: 'https://amara-atelier-fashion-store.vercel.app' },
+    { name: 'Amara Atelier fashion store', desc: 'An online fashion store with photo galleries, cart and orders sent to WhatsApp. My own project.', img: '/work/amara-shot.jpg', video: '/work/amara-store.mp4', url: 'https://amara-atelier-fashion-store.vercel.app' },
     { name: 'CBE QuickSite', desc: 'Ready-made websites for small businesses. The owner edits text and photos from a simple dashboard.', img: '/quicksite-pc.png' },
   ] },
   whatsapp: { title: 'WhatsApp Bots', intro: 'Bots that sell and reply for your business on WhatsApp.', items: [
@@ -43,14 +43,17 @@ const getRoute = () => {
 };
 
 function Media({ item }) {
-  const [bad, setBad] = useState(false);
-  if (item.video && !bad) {
-    return <video className="wvid" src={item.video} controls playsInline preload="metadata" onError={() => setBad(true)} />;
-  }
-  if (item.img && !bad) {
-    return <img className="wimg" src={item.img} alt={item.name} loading="lazy" onError={() => setBad(true)} />;
-  }
-  return <div className="wsoon">Video coming soon</div>;
+  const [badImg, setBadImg] = useState(false);
+  const [badVid, setBadVid] = useState(false);
+  const showImg = item.img && !badImg;
+  const showVid = item.video && !badVid;
+  if (!showImg && !showVid) return <div className="wsoon">Video coming soon</div>;
+  return (
+    <>
+      {showImg && <img className="wimg" src={item.img} alt={item.name} loading="lazy" onError={() => setBadImg(true)} />}
+      {showVid && <video className="wvid" src={item.video} controls playsInline preload="metadata" onError={() => setBadVid(true)} />}
+    </>
+  );
 }
 
 function WorkPage({ slug }) {
