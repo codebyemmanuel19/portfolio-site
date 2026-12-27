@@ -24,7 +24,7 @@ const SVCS = [
 
 const WORK = {
   websites: { title: 'Websites', intro: 'Websites I built. Open them live and see how they work.', items: [
-    { name: 'Amara Atelier fashion store', desc: 'An online fashion store with photo galleries, cart and orders sent to WhatsApp. My own project.', img: '/work/amara-shot.jpg', video: '/work/amara-store.mp4', url: 'https://amara-atelier-fashion-store.vercel.app' },
+    { name: 'Amara Atelier fashion store', desc: 'An online fashion store with photo galleries, cart and orders sent to WhatsApp. My own project.', img: '/work/amara-shot.jpg', video: '/work/amara-store.mp4', poster: '/work/amara-poster.jpg', url: 'https://amara-atelier-fashion-store.vercel.app' },
     { name: 'CBE QuickSite', desc: 'Ready-made websites for small businesses. The owner edits text and photos from a simple dashboard.', img: '/quicksite-pc.png' },
   ] },
   whatsapp: { title: 'WhatsApp Bots', intro: 'Bots that sell and reply for your business on WhatsApp.', items: [
@@ -33,7 +33,7 @@ const WORK = {
   telegram: { title: 'Telegram Bots', intro: 'Bots that work for your business on Telegram.', items: [] },
   chat: { title: 'Website Support Chat', intro: 'A chat on your website that answers your customers.', items: [] },
   google: { title: 'Put Your Business on Google', intro: 'How I help businesses show up on Google Maps.', items: [
-    { name: 'Google Maps for your business', desc: 'See how customers near you can find your business on Google.', video: '/work/google.mp4' },
+    { name: 'Google Maps for your business', desc: 'See how customers near you can find your business on Google.', video: '/work/google.mp4', poster: '/work/google-poster.jpg' },
   ] },
 };
 
@@ -51,7 +51,7 @@ function Media({ item }) {
   return (
     <>
       {showImg && <img className="wimg" src={item.img} alt={item.name} loading="lazy" onError={() => setBadImg(true)} />}
-      {showVid && <video className="wvid" src={item.video + '#t=0.1'} controls playsInline preload="metadata" onError={() => setBadVid(true)} />}
+      {showVid && <video className="wvid" poster={item.poster} src={item.video + '#t=0.1'} controls playsInline preload="metadata" onError={() => setBadVid(true)} />}
     </>
   );
 }
