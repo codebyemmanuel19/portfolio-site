@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://react-portfolio-blond-two-25.vercel.app/sitemap.xml
+Sitemap: https://portfolio-site-rho-topaz-61.vercel.app/sitemap.xml

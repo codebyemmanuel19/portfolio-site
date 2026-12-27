@@ -51,7 +51,7 @@ function Media({ item }) {
   return (
     <>
       {showImg && <img className="wimg" src={item.img} alt={item.name} loading="lazy" onError={() => setBadImg(true)} />}
-      {showVid && <video className="wvid" src={item.video} controls playsInline preload="metadata" onError={() => setBadVid(true)} />}
+      {showVid && <video className="wvid" src={item.video + '#t=0.1'} controls playsInline preload="metadata" onError={() => setBadVid(true)} />}
     </>
   );
 }
