@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import Projects, { ProjectPage, getProject } from './Projects.jsx';
+import Projects, { ProjectPage, ProjectsPage, getProject } from './Projects.jsx';
 import './projects.css';
 
 const NUM = '2349042727249';
@@ -24,78 +24,12 @@ const SVCS = [
     icon: <><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></> },
 ];
 
-const WORK = {
-  websites: { title: 'Websites', intro: 'Websites I built. Open them live and see how they work.', items: [
-    { name: 'Amara Atelier fashion store', desc: 'An online fashion store with photo galleries, cart and orders sent to WhatsApp. My own project.', img: '/work/amara-shot.jpg', video: '/work/amara-store.mp4', poster: '/work/amara-poster.jpg', url: 'https://amara-atelier-fashion-store.vercel.app' },
-    { name: 'CBE QuickSite', desc: 'Ready-made websites for small businesses. The owner edits text and photos from a simple dashboard.', img: '/quicksite-pc.png' },
-  ] },
-  whatsapp: { title: 'WhatsApp Bots', intro: 'Bots that sell and reply for your business on WhatsApp.', items: [
-    { name: 'Perfume shop bot', desc: 'Customers browse perfumes and order inside WhatsApp.', video: '/work/perfume-bot.mp4' },
-  ] },
-  telegram: { title: 'Telegram Bots', intro: 'Bots that work for your business on Telegram.', items: [] },
-  chat: { title: 'Website Support Chat', intro: 'A chat on your website that answers your customers.', items: [] },
-  google: { title: 'Put Your Business on Google', intro: 'How I help businesses show up on Google Maps.', items: [
-    { name: 'Google Maps for your business', desc: 'See how customers near you can find your business on Google.', video: '/work/google.mp4', poster: '/work/google-poster.jpg' },
-  ] },
-};
-
 const getRoute = () => {
   const pm = window.location.hash.match(/^#\/project\/([\w-]+)/);
   if (pm && getProject(pm[1])) return 'p:' + pm[1];
-  const m = window.location.hash.match(/^#\/work\/(\w+)/);
-  return m && WORK[m[1]] ? m[1] : null;
+  const lm = window.location.hash.match(/^#\/(?:projects|work)(?:\/(\w+))?/);
+  return lm ? 'l:' + (lm[1] || 'all') : null;
 };
-
-function Media({ item }) {
-  const [badImg, setBadImg] = useState(false);
-  const [badVid, setBadVid] = useState(false);
-  const showImg = item.img && !badImg;
-  const showVid = item.video && !badVid;
-  if (!showImg && !showVid) return <div className="wsoon">Video coming soon</div>;
-  return (
-    <>
-      {showImg && <img className="wimg" src={item.img} alt={item.name} loading="lazy" onError={() => setBadImg(true)} />}
-      {showVid && <video className="wvid" poster={item.poster} src={item.video + '#t=0.1'} controls playsInline preload="metadata" onError={() => setBadVid(true)} />}
-    </>
-  );
-}
-
-function WorkPage({ slug }) {
-  const w = WORK[slug];
-  const ask = wa('Hello Emmanuel, I saw your ' + w.title + ' work and I want one for my business.');
-  return (
-    <div className="wpage">
-      <div className="wrap">
-        <div className="wtop">
-          <a className="back" href="#services">&larr; Back</a>
-          <div className="logo">CodeBy<b>Emmanuel</b></div>
-        </div>
-        <span className="eyebrow">My work</span>
-        <h1 className="wtitle">{w.title}</h1>
-        <p className="wintro">{w.intro}</p>
-        {w.items.length === 0 ? (
-          <div className="wcard"><div className="wsoon big">Demo coming soon</div></div>
-        ) : (
-          <div className="wgrid">
-            {w.items.map((it) => (
-              <div className="wcard" key={it.name}>
-                <div className="wmedia"><Media item={it} /></div>
-                <div className="wbody">
-                  <h3>{it.name}</h3>
-                  <p>{it.desc}</p>
-                  {it.url && <a className="btn b sm" href={it.url} target="_blank" rel="noreferrer">Visit live site</a>}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-        <div className="wcta">
-          <a className="btn b" href={ask} target="_blank" rel="noreferrer">DM me for yours</a>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function App() {
   const [open, setOpen] = useState(false);
@@ -128,7 +62,7 @@ export default function App() {
   }, [route]);
 
   if (route && route.startsWith('p:')) return <ProjectPage slug={route.slice(2)} />;
-  if (route) return <WorkPage slug={route} />;
+  if (route && route.startsWith('l:')) return <ProjectsPage key={route} filter={route.slice(2)} />;
 
   return (
     <>
@@ -175,7 +109,7 @@ export default function App() {
                 <div>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
-                  <a className="svbtn" href={'#/work/' + s.slug}>View my work</a>
+                  <a className="svbtn" href={'#/projects/' + s.slug}>View my work</a>
                 </div>
               </div>
             ))}
