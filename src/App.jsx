@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import Projects, { ProjectPage, getProject } from './Projects.jsx';
+import './projects.css';
 
 const NUM = '2349042727249';
 const wa = (t) => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
@@ -38,6 +40,8 @@ const WORK = {
 };
 
 const getRoute = () => {
+  const pm = window.location.hash.match(/^#\/project\/([\w-]+)/);
+  if (pm && getProject(pm[1])) return 'p:' + pm[1];
   const m = window.location.hash.match(/^#\/work\/(\w+)/);
   return m && WORK[m[1]] ? m[1] : null;
 };
@@ -123,6 +127,7 @@ export default function App() {
     return () => { io.disconnect(); window.removeEventListener('scroll', onScroll); };
   }, [route]);
 
+  if (route && route.startsWith('p:')) return <ProjectPage slug={route.slice(2)} />;
   if (route) return <WorkPage slug={route} />;
 
   return (
@@ -132,7 +137,7 @@ export default function App() {
           <nav className={scrolled ? 'scrolled' : ''}>
             <div className="logo">CodeBy<b>Emmanuel</b></div>
             <div className={'links' + (open ? ' open' : '')} onClick={() => setOpen(false)}>
-              <a href="#services">Work</a>
+              <a href="#projects">Work</a>
               <a href="#services">Services</a>
               <a href="#about">About</a>
               <a href="#contact">Contact</a>
@@ -177,6 +182,8 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      <Projects />
 
       <section className="about" id="about">
         <div className="wrap about2 reveal">
