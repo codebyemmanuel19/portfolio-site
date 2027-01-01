@@ -47,7 +47,7 @@ export default function Projects() {
             <a className="pj-card" href={'#/project/' + p.slug} key={p.slug}>
               <Frame p={p} delay={(i * -3) + 's'} />
               <div className="pj-row">
-                <div><h3>{p.name}</h3><span>{p.kind}</span></div>
+                <div><span>{p.kind}</span></div>
                 <b className="pj-go">&#8599;</b>
               </div>
             </a>
@@ -91,7 +91,7 @@ const TABS = [['all', 'All'], ['websites', 'Websites'], ['whatsapp', 'WhatsApp B
 const OTHER = [{ slug: 'google', service: 'google', name: 'Google Maps listing', kind: 'Put your business on Google', video: '/work/google.mp4', poster: '/work/google-poster.jpg', domain: 'google.com/maps' }];
 
 export function ProjectsPage({ filter }) {
-  const [f, setF] = useState(TABS.some((t) => t[0] === filter) ? filter : 'all');
+  const f = TABS.some((t) => t[0] === filter) ? filter : 'all';
   const list = [...PROJECTS, ...OTHER].filter((p) => f === 'all' || p.service === f);
   return (
     <div className="wpage pjp">
@@ -101,9 +101,6 @@ export function ProjectsPage({ filter }) {
           <div className="logo">CodeBy<b>Emmanuel</b></div>
         </div>
         <h1 className="wtitle">My Projects</h1>
-        <div className="pj-tabs">
-          {TABS.map((t) => <button key={t[0]} className={f === t[0] ? 'on' : ''} onClick={() => setF(t[0])}>{t[1]}</button>)}
-        </div>
         {list.length === 0 ? <div className="pj-soon">Coming soon</div> : (
           <div className="pj-grid">
             {list.map((p) => p.video ? (
@@ -112,12 +109,12 @@ export function ProjectsPage({ filter }) {
                   <div className="pj-bar"><i></i><i></i><i></i><span>{p.domain}</span></div>
                   <div className="pj-shot vid"><video src={p.video} poster={p.poster} controls playsInline preload="metadata" /></div>
                 </div>
-                <div className="pj-row"><div><h3>{p.name}</h3><span>{p.kind}</span></div></div>
+                <div className="pj-row"><div><span>{p.kind}</span></div></div>
               </div>
             ) : (
               <a className="pj-card" href={'#/project/' + p.slug} key={p.slug}>
                 <Frame p={p} />
-                <div className="pj-row"><div><h3>{p.name}</h3><span>{p.kind}</span></div><b className="pj-go">&#8599;</b></div>
+                <div className="pj-row"><div><span>{p.kind}</span></div><b className="pj-go">&#8599;</b></div>
               </a>
             ))}
           </div>
