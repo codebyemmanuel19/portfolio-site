@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Projects, { ProjectPage, ProjectsPage, getProject } from './Projects.jsx';
 import './projects.css';
 
-const NUM = '2349042727249';
+const NUM = '2349027090880';
 const wa = (t) => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
 const WA = wa('Hello Emmanuel, I saw your portfolio and I need help with a website.');
 

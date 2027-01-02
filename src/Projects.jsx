@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-const NUM = '2349042727249';
+const NUM = '2349027090880';
 const wa = (t) => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
 
 export const PROJECTS = [
@@ -89,10 +89,7 @@ export function ProjectsPage({ filter }) {
           <div className="pj-grid">
             {list.map((p) => p.video ? (
               <div className="pj-card" key={p.slug}>
-                <div className="pj-frame">
-                  <div className="pj-bar"><i></i><i></i><i></i><span>{p.domain}</span></div>
-                  <div className="pj-shot vid"><video src={p.video} poster={p.poster} controls playsInline preload="metadata" /></div>
-                </div>
+                <video className="pj-vid" src={p.video} poster={p.poster} controls playsInline preload="metadata" />
                 <div className="pj-row"><div><span>{p.kind}</span></div></div>
               </div>
             ) : (
