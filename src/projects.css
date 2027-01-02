@@ -53,3 +53,6 @@
 .pj-view{display:inline-block;background:#0b0b0b;color:#fff;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:600}
 @media(max-width:760px){.pj-cta h2{font-size:32px}}
 .pj-vid{display:block;width:100%;max-width:340px;border-radius:22px;background:#000;box-shadow:0 14px 34px rgba(20,40,110,.16)}
+.pj-grid:has(.pj-card:only-child){justify-content:center;grid-template-columns:minmax(0,340px)}
+.pj-grid:has(.pj-card:only-child) .pj-card{text-align:center}
+.pj-vid{margin-left:auto;margin-right:auto}
