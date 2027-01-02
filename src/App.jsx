@@ -71,7 +71,7 @@ export default function App() {
           <nav className={scrolled ? 'scrolled' : ''}>
             <div className="logo">CodeBy<b>Emmanuel</b></div>
             <div className={'links' + (open ? ' open' : '')} onClick={() => setOpen(false)}>
-              <a href="#projects">Work</a>
+              <a href="#services">Work</a>
               <a href="#services">Services</a>
               <a href="#about">About</a>
               <a href="#contact">Contact</a>
@@ -116,8 +116,6 @@ export default function App() {
           </div>
         </div>
       </section>
-
-      <Projects />
 
       <section className="about" id="about">
         <div className="wrap about2 reveal">

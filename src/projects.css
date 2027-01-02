@@ -46,3 +46,9 @@
 .pj-row span{font-size:20px;font-weight:600;color:#0b0b0b;margin:0}
 
 .pj-grid:has(.pj-card:only-child){grid-template-columns:minmax(0,560px)}
+
+.pj-cta{text-align:center;padding:70px 0}
+.pj-cta h2{font-family:'Poppins',sans-serif;font-size:42px;font-weight:700;letter-spacing:-1.5px;color:#0b0b0b}
+.pj-cta p{color:#5a6076;font-size:18px;margin:10px 0 26px}
+.pj-view{display:inline-block;background:#0b0b0b;color:#fff;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:600}
+@media(max-width:760px){.pj-cta h2{font-size:32px}}

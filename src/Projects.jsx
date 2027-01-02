@@ -35,28 +35,15 @@ function Frame({ p }) {
 
 export default function Projects() {
   return (
-    <section className="pj" id="projects">
+    <section className="pj pj-cta" id="projects">
       <div className="wrap">
-        <div className="pj-head">
-          <h2>My Projects</h2>
-          <a className="pj-all" href="#/work/websites">See all projects</a>
-        </div>
-        <div className="pj-grid">
-          {PROJECTS.map((p, i) => (
-            <a className="pj-card" href={'#/project/' + p.slug} key={p.slug}>
-              <Frame p={p} delay={(i * -3) + 's'} />
-              <div className="pj-row">
-                <div><span>{p.kind}</span></div>
-                <b className="pj-go">&#8599;</b>
-              </div>
-            </a>
-          ))}
-        </div>
+        <h2>My Projects</h2>
+        <p>Websites and bots I have built for real businesses.</p>
+        <a className="pj-view" href="#/projects">View projects &rarr;</a>
       </div>
     </section>
   );
 }
-
 export function ProjectPage({ slug }) {
   const p = getProject(slug);
   const ask = wa('Hello Emmanuel, I saw your ' + p.name + ' project and I want something like it for my business.');
@@ -64,7 +51,7 @@ export function ProjectPage({ slug }) {
     <div className="wpage pjp">
       <div className="wrap">
         <div className="wtop">
-          <a className="back" href="#projects">&larr; Back</a>
+          <a className="back" href="#services">&larr; Back</a>
           <div className="logo">CodeBy<b>Emmanuel</b></div>
         </div>
         <span className="eyebrow">{p.kind}</span>
@@ -94,7 +81,7 @@ export function ProjectsPage({ filter }) {
     <div className="wpage pjp">
       <div className="wrap">
         <div className="wtop">
-          <a className="back" href="#projects">&larr; Back</a>
+          <a className="back" href="#services">&larr; Back</a>
           <div className="logo">CodeBy<b>Emmanuel</b></div>
         </div>
         <h1 className="wtitle">My Projects</h1>
