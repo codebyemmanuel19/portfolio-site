@@ -44,3 +44,5 @@
 .pj-shot.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .pjp .pj-card .pj-frame{max-width:none;margin:0}
 .pj-row span{font-size:20px;font-weight:600;color:#0b0b0b;margin:0}
+
+.pj-grid:has(.pj-card:only-child){grid-template-columns:minmax(0,560px)}
