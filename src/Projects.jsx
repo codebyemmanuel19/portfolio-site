@@ -21,7 +21,7 @@ function Frame({ p }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => el.classList.toggle('run', e.isIntersecting), { threshold: 0.6 });
+    const io = new IntersectionObserver(([e]) => el.classList.toggle('run', e.isIntersecting), { threshold: 0.05 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
