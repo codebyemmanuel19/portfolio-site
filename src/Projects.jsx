@@ -3,7 +3,11 @@ const NUM = '2349042727249';
 const wa = (t) => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
 
 export const PROJECTS = [
-  { slug: 'amara', service: 'websites', name: 'Amara Atelier', kind: 'Fashion store', tall: '/work/desk-amara.jpg', end: '-69.5%',
+  { slug: 'church', service: 'websites', name: 'Cornerstone Grace Chapel', kind: 'Church website', tall: '/work/desk-church.jpg', end: '-89.8%',
+    domain: 'cornerstone-brown-kappa.vercel.app', url: 'https://cornerstone-brown-kappa.vercel.app',
+    type: 'Church website (my own project)', location: 'Port Harcourt, Nigeria', built: 'React + Vite',
+    goal: 'Help people feel welcome, watch sermons and plan a visit before they walk in.',
+    does: ['Latest sermon player and message library', 'Service times with a live countdown', 'Events with register and add to calendar', 'Giving page and prayer requests sent to WhatsApp'] },  { slug: 'amara', service: 'websites', name: 'Amara Atelier', kind: 'Fashion store', tall: '/work/desk-amara.jpg', end: '-69.5%',
     domain: 'amara-atelier-fashion-store.vercel.app', url: 'https://amara-atelier-fashion-store.vercel.app',
     type: 'Online store (my own project)', location: 'Port Harcourt, Nigeria', built: 'React + Vite',
     goal: 'Let customers pick a piece, choose a size and order in minutes on WhatsApp.',
